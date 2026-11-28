@@ -13,7 +13,7 @@ backup and the data reset.
 The code runs on your machine. Accounts stay in the browser's local storage and
 never leave it.
 
-Current version: 0.2.1. Chromium browsers (Chrome, Edge, Brave) and Firefox.
+Current version: 0.3.0. Chromium browsers (Chrome, Edge, Brave) and Firefox.
 
 ## What it does
 
@@ -261,13 +261,14 @@ Release notes come from the matching section of `CHANGELOG.md`.
 ## Project layout
 
 ```
+design/          locked Dark instrument kit: tokens.css, bundled fonts, rules
 src/
   action/          popup entry, PopupApp
   options/         settings entry, OptionsApp, sections, form fields
   components/      account list, row, form, passcode gate, input, ui primitives
   hooks/           use-vault, use-now
   lib/             base32, totp, otpauth, crypto, vault, backup, scan, env
-  styles/          tokens.css (the only literal design values), globals.css
+  styles/          tokens.css (app tokens, from design/), globals.css
   background.ts    scanner capture, crop, decode, link handoff
   manifest.json    Chromium MV3 and Firefox MV2 variants
 docs/
@@ -329,11 +330,13 @@ the file's own parameters. Merge identity is issuer plus account name, so
 importing another machine's backup updates rows instead of duplicating them;
 matching ids would fail because ids are generated per install.
 
-**UI system.** All visual values come from `src/styles/tokens.css`. Components
-consume tokens by name, and `globals.css` maps them to Tailwind utilities. The
-palette is warm paper and ink with one highlighter accent used in three places:
-the copied chip, the focused passcode box and the last five seconds of the
-countdown. The theme is light only. `button` and `dialog` are the only UI
+**UI system.** All visual values come from the Dark instrument kit in
+`design/tokens.css`; `src/styles/tokens.css` imports it, adds the dialog scrim and
+retunes the input border for contrast on the dark card. Components consume tokens
+by name, and `globals.css` maps them to Tailwind utilities. The palette is near-black cool neutrals with one amber signal, used
+only on state: the copied chip, the focused passcode box, text selection and the
+last five seconds of the countdown. One bundled IBM Plex Mono face carries both
+UI and data. The theme is dark only. `button` and `dialog` are the only UI
 primitives; the dialog wraps the native `<dialog>` element and `showModal()`.
 Mutually exclusive choices use segmented tabs, not radio buttons.
 
@@ -381,8 +384,8 @@ changes.
 3. Use design tokens. Do not add literal colors, font sizes, radii, spacing values
    or animation durations to components. If a token is missing, add it to
    `tokens.css`.
-4. Keep the theme light. The token file has a scoped, inert dark variant; do not
-   apply `.dark` or write `dark:` utilities.
+4. Keep the Dark instrument system. `design/tokens.css` is the source of truth;
+   do not add a second accent, a literal colour or a remote font.
 5. Write user-facing copy in sentence case, without emoji and without promising
    synchronization accuracy or passcode strength the code cannot deliver.
 6. Preserve the two browser variants. Manifest edits use the `chromium:` and
@@ -409,7 +412,7 @@ needs.
 - **Six-digit passcode only.** A longer passphrase is the obvious next step for
   the offline-guessing risk described above.
 - **No clipboard auto-clear.** Copying leaves the code in the clipboard.
-- **Light theme only.**
+- **Dark theme only.**
 - **Firefox is Manifest V2.** Where session storage is unavailable, the unlock key
   falls back to local storage, bounded by its `expiresAt` value.
 - **No Safari, no localization, no telemetry.**

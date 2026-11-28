@@ -65,16 +65,19 @@ export function PopupApp({env}: {env: Env}) {
   return (
     <main className="app-shell">
       <header className="app-bar">
-        <h1 className="wordmark">
-          <img
-            className="wordmark-mark"
-            src="/images/icon-64.png"
-            alt=""
-            width={20}
-            height={20}
-          />
-          Authentia
-        </h1>
+        <div className="app-bar-title">
+          <h1 className="wordmark">
+            <img
+              className="wordmark-mark"
+              src="/images/icon-64.png"
+              alt=""
+              width={20}
+              height={20}
+            />
+            Authentia
+          </h1>
+          <p className="wordmark-sub">Codes for every account.</p>
+        </div>
         {!locked && (
           <div className="app-bar-actions">
             <Button
@@ -213,7 +216,7 @@ export function PopupApp({env}: {env: Env}) {
       {ready && !panel && (
         <footer className="app-foot">
           <LockKeyhole className="size-3" aria-hidden="true" />
-          <span>Vault stored on this device.</span>
+          <span>Vault stays on this device.</span>
         </footer>
       )}
     </main>

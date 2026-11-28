@@ -4,6 +4,14 @@ Notable changes to Authentia. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-11-28
+
+### Changed
+
+- Replaced the light theme with the Dark instrument kit in `design/`: near-black
+  neutrals, one amber signal on state, and a bundled IBM Plex Mono face for UI
+  and data. Layout, copy and behaviour are unchanged.
+
 ## [0.2.1] - 2026-11-06
 
 ### Fixed
