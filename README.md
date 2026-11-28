@@ -13,7 +13,7 @@ backup and the data reset.
 The code runs on your machine. Accounts stay in the browser's local storage and
 never leave it.
 
-Current version: 0.3.0. Chromium browsers (Chrome, Edge, Brave) and Firefox.
+Current version: 0.3.1. Chromium browsers (Chrome, Edge, Brave) and Firefox.
 
 ## What it does
 
@@ -255,8 +255,9 @@ Pushing a tag `v*` runs `.github/workflows/release.yml` on Node 22. The workflow
 checks that the tag matches `package.json`, runs typecheck and tests, builds
 Chrome and Firefox, and publishes both zips as a GitHub release.
 
-The tag must equal the package version, for example `v0.2.1` for version `0.2.1`.
-Release notes come from the matching section of `CHANGELOG.md`.
+The tag must equal the version in both `package.json` and `src/manifest.json`;
+the build reads the manifest, so a stale manifest produces zips with the wrong
+version and filename. Release notes come from the matching `CHANGELOG.md` section.
 
 ## Project layout
 
